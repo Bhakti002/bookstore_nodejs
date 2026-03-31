@@ -1,0 +1,41 @@
+<%- include('header', { title: 'Book Management' }) %>
+    <section class="page-header">
+        <h1>Book Management</h1>
+        <p>Admin controls for updating the catalog.</p>
+        <a class="btn-secondary" href="/add">+ Add New Book</a>
+    </section>
+
+    <div class="table-wrap">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cover</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Author</th>
+                    <th>Publish Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% books.forEach((b, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><img class="mini-cover" src="<%= b.image || 'https://via.placeholder.com/80x100?text=No+Image' %>" alt="<%= b.title%>" /></td>
+                        <td><%= b.title %></td>
+                        <td><%= b.description %></td>
+                        <td>₹<%= b.price %></td>
+                        <td><%= b.author %></td>
+                        <td><%= b.publish_date %></td>
+                        <td class="action-cell">
+                            <a class="action-btn edit-btn" href="/edit/<%= b.id %>">Edit</a>
+                            <a class="action-btn delete-btn" href="/delete/<%= b.id %>" onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<%- include('footer') %>
